@@ -16,7 +16,6 @@
 
 - [Architecture](Application-architecture)
 - [Extending the application](Extending-the-application)
-- [Testing and evaluation](Testing-and-evaluation)
 
 ## Deployment
 
