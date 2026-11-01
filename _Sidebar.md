@@ -4,6 +4,7 @@
 
 ## Application
 
+- [Design sprint](Design-sprint)
 - [Chat assistant](Chat-assistant)
 - [Model selection](Model-selection)
 - [Demo use cases](Demo-use-cases)
