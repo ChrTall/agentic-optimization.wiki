@@ -21,7 +21,7 @@ $$
 
 where $Q$ denotes the order quantity, $\lambda$ annual demand, $C$ the unit purchase price, $K$ the fixed ordering cost, and $I$ the annual holding-cost rate per monetary unit invested in inventory. Consequently, $IC$ represents the annual holding cost per unit.
 
-Purchasing costs are independent of the order quantity $Q$ and therefore do not affect its optimal value. For positive demand, ordering costs, and holding costs, differentiating the cost function with respect to $Q$ and setting the derivative equal to zero yields the optimal order quantity (Muckstadt and Sapra, 2010, p. 19, Eq. 2.2):
+Purchasing costs are independent of the order quantity $Q$ and therefore do not affect its optimal value. Differentiating the cost function with respect to $Q$ and setting the derivative equal to zero yields the optimal order quantity (Muckstadt and Sapra, 2010, p. 19, Eq. 2.2):
 
 $$
 Q^*=\sqrt{\frac{2K\lambda}{IC}}
