@@ -37,7 +37,7 @@ $$
 D=d_H\frac{365}{H}
 $$
 
-where $D$ denotes annual demand and $d_H$ the expected demand over a forecast horizon of $H$ days. In the implementation, $D$ corresponds to $\lambda$, while the annual holding cost per unit $h$ corresponds to $IC$ in the theoretical formulation.
+where $D$ denotes annual demand and $d_H$ the expected demand over a forecast horizon of $H$ days. In the implementation, $D$ corresponds to $\lambda$, while the annual holding cost per unit $h$ corresponds to $IC$ in the formulation presented by Muckstadt and Sapra (2010, p. 19).
 
 This conversion assumes that the demand rate during the forecast period is representative of demand throughout the year. Although $d_H$ is labelled as expected demand, the EOQ calculation treats it as a deterministic value and does not account for demand uncertainty. The implementation is therefore intended for relatively stable demand. Strong seasonality or changes in demand may make the annualization inappropriate.
 
