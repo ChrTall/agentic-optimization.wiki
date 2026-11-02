@@ -19,7 +19,7 @@ $$
 \min_{Q>0} Z(Q) = C\lambda + \frac{K\lambda}{Q} + \frac{ICQ}{2}
 $$
 
-where $Q$ denotes the order quantity, $\lambda$ annual demand, $C$ the unit purchase price, $K$ the fixed ordering cost, and $I$ the annual holding-cost rate per monetary unit invested in inventory. Consequently, $IC$ represents the annual holding cost per unit.
+where $Q$ denotes the order quantity, $\lambda$ annual demand, $C$ the unit purchase price, $K$ the fixed ordering cost, and $I$ the annual holding-cost rate per monetary unit invested in inventory. The term $ICQ/2$ represents the annual inventory holding cost.
 
 Purchasing costs are independent of the order quantity $Q$ and therefore do not affect its optimal value. Differentiating the cost function with respect to $Q$ and setting the derivative equal to zero yields the optimal order quantity (Muckstadt and Sapra, 2010, p. 19, Eq. 2.2):
 
@@ -31,7 +31,7 @@ Order quantity influences ordering and holding costs in opposing directions. Lar
 
 ### Implementation in the prototype
 
-The EOQ implementation requires the expected demand for a specified forecast horizon, the fixed cost per order, and the annual holding cost per unit. Demand is converted into an annual rate using the following formula:
+The EOQ implementation requires the expected demand for a specified forecast horizon, the fixed cost per order, and the annual holding cost per unit. The demand is converted into an annual rate using the following formula:
 
 $$
 D=d_H\frac{365}{H}
