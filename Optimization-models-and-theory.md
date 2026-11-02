@@ -16,9 +16,7 @@ The classical formulation assumes a fixed cost per order, a constant unit purcha
 The aim is to determine the order quantity that minimizes the sum of annual purchasing, ordering, and inventory holding costs. The corresponding cost function is expressed as follows (Muckstadt und Sapra, 2010, p. 19, Eq. 2.1):
 
 $$
-\min_{Q>0} Z(Q)
-=
-C\lambda+\frac{K\lambda}{Q}+\frac{ICQ}{2}
+\min_{Q>0} Z(Q) = C\lambda + \frac{K\lambda}{Q} + \frac{ICQ}{2}
 $$
 
 where $Q$ denotes the order quantity, $\lambda$ annual demand, $C$ the unit purchase price, $K$ the fixed ordering cost, and $I$ the annual holding-cost rate per monetary unit invested in inventory. Consequently, $IC$ represents the annual holding cost per unit.
