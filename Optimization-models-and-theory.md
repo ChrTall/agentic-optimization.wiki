@@ -68,13 +68,13 @@ Here, $p\min(q,D)$ is the revenue from units sold, $s\max(q-D,0)$ is the revenue
 Let $q_n$ be the order quantity that maximizes expected profit (Schweitzer and Cachon, 2000).
 
 $$
-q_n=\arg\max_{q\geq 0}\mathbb{E}[\pi(q,D)].
+q_n=\arg\max_{q\geq 0}\mathbb{E}[\pi(q,D)]
 $$
 
 Following Schweitzer and Cachon (2000), let $F$ be the distribution function of demand, which is assumed to be continuous, differentiable, and strictly increasing. The optimal order quantity $q_n$ satisfies the following equation (Schweitzer and Cachon, 2000).
 
 $$
-F(q_n)=\frac{p-c}{p-s}.
+F(q_n)=\frac{p-c}{p-s}
 $$
 
 The ratio $(p-c)/(p-s)$ is called the *critical fractile* (Schweitzer and Cachon, 2000).
