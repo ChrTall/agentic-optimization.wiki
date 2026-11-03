@@ -114,5 +114,14 @@ TODO: For each model, distinguish the textbook formulation from
 implementation choices, discretization, rounding, and search procedures.
 
 ## References
+Mu, M., Chen, J., Yang, Y. and Guo, J. (2019). The multi-product newsvendor problem: Review and extensions. In: *2019 6th International Conference on Behavioral, Economic and Socio-Cultural Computing (BESC)*. IEEE, pp. 1–4.
 
 Muckstadt, J. A. and Sapra, A. (2010). EOQ Model. In: *Principles of Inventory Management*. Springer Series in Operations Research and Financial Engineering. Springer, New York, NY, pp. 17–45. https://doi.org/10.1007/978-0-387-68948-7_2
+
+Schweitzer, M. E. and Cachon, G. P. (2000). Decision bias in the newsvendor problem with a known demand distribution: Experimental evidence. *Management Science*, 46(3), pp. 404–420.
+
+Shapiro, A., Dentcheva, D. and Ruszczyński, A. (2009). *Lectures on Stochastic Programming: Modeling and Theory*. SIAM. [https://doi.org/10.1137/1.9780898718751](https://doi.org/10.1137/1.9780898718751)
+
+Surti, C., Celani, A. and Gajpal, Y. (2020). The newsvendor problem: The role of prospect theory and feedback. *European Journal of Operational Research*, 287(1), pp. 251–261. [https://doi.org/10.1016/j.ejor.2020.05.013](https://doi.org/10.1016/j.ejor.2020.05.013)
+
+Turken, N., Tan, Y., Vakharia, A. J., Wang, L., Wang, R. and Yenipazarli, A. (2012). The multi-product newsvendor problem: Review, extensions, and directions for future research. In: Choi, T.-M. (ed.), *Handbook of Newsvendor Problems: Models, Extensions and Applications*. Springer, New York, NY, pp. 3–39. [https://doi.org/10.1007/978-1-4614-3600-3_1](https://doi.org/10.1007/978-1-4614-3600-3_1)
