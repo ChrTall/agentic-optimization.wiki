@@ -77,7 +77,7 @@ $$
 F(q_n)=\frac{p-c}{p-s}
 $$
 
-The ratio $(p-c)/(p-s)$ is called the *critical fractile* (Schweitzer and Cachon, 2000).
+Schweitzer and Cachon (2000) refer to $(p-c)/(p-s)$ as the *critical fractile*.
 
 In this formulation, the overage cost per unit is $c-s$, the purchase cost minus the salvage value. The underage cost per unit is $p-c$, the selling price minus the purchase cost. The critical fractile is therefore the underage cost divided by the sum of the underage and overage costs **(Surti et al., 2020)**.
 
