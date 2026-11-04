@@ -141,6 +141,7 @@ The prototype also converts expected demand over the forecast horizon into annua
 
 The results view shows both the recommended order quantity $Q$ and reorder point $r$, along with the corresponding estimated annual cost, which includes ordering, holding, and shortage costs.
 
+The prototype prepares demand forecasts in the [forecast adapter](https://github.com/ChrTall/agentic-optimization/blob/717cf6de14c12bffb5c3013cc35c943bcb404900/agentic_optimization/models/forecast_adapter.py) and computes the recommended policy in the [(Q,r) model module](https://github.com/ChrTall/agentic-optimization/blob/717cf6de14c12bffb5c3013cc35c943bcb404900/agentic_optimization/models/reorder_point/core.py).
 
 
 ## References
