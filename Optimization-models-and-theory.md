@@ -101,17 +101,47 @@ The prototype constructs demand scenarios in the [forecast adapter](https://gith
 
 ## Continuous-review (Q,R)
 
-TODO: Document inventory position, order quantity, reorder point,
-lead-time demand, costs, and numerical solution procedure.
+A $(Q,r)$ inventory policy, also known as a reorder point–order quantity policy, specifies when to place a replenishment order and how many units to order. The inventory position is monitored continuously. It is calculated by adding the units on order to the units on hand and subtracting any backorders. When the inventory position falls to the reorder point $r$, a replenishment order for a fixed quantity of $Q$ units is placed (Federgruen and Zheng, 1992).
 
-TODO: Explain approximations and the interpretation of capacity limits.
+Once the inventory position reaches the reorder point $r$, the number of units backordered in that cycle depends on demand before the replenishment order arrives. Let $x$ denote demand during this lead time. Under the model assumptions, backorders occur only if $x>r$, in which case $x-r$ units are backordered (Muckstadt and Sapra, 2010, p. 241).
 
-TODO: Add literature supporting the formulation.
+Let $f(x)$ denote the probability density of demand during the lead time. Since backorders occur only when $x>r$, the expected number of units backordered per cycle is given by the following integral (Muckstadt and Sapra, 2010, pp. 240–241).
 
-## Relationship between theory and implementation
+$$
+\int_r^\infty (x-r)f(x)\,dx
+$$
 
-TODO: For each model, distinguish the textbook formulation from
-implementation choices, discretization, rounding, and search procedures.
+Let $\lambda$ denote the average annual demand rate. Dividing $\lambda$ by the order quantity $Q$ gives the average number of orders placed per year. Multiplying the expected number of units backordered per cycle by $\lambda/Q$ and by the cost per backordered unit $\pi$ gives the expected annual shortage cost. Multiplying the average number of orders per year by the fixed cost $K$ per order gives the average annual ordering cost $K\lambda/Q$ (Muckstadt and Sapra, 2010, p. 241).
+
+To calculate holding costs, Muckstadt and Sapra (2010, pp. 241–242) approximate the average on-hand inventory by the average net inventory. Let $\mu$ denote mean lead-time demand and $h$ the annual holding cost per unit. The resulting approximation for average on-hand inventory is $Q/2+r-\mu$, which gives an approximate annual holding cost of $h(Q/2+r-\mu)$ (Muckstadt and Sapra, 2010, pp. 239–242).
+
+The average annual variable cost $C(Q,r)$ is the sum of the ordering, holding, and shortage costs described above (Muckstadt and Sapra, 2010, p. 242).
+
+$$
+C(Q,r)=K\frac{\lambda}{Q} +h\left(\frac{Q}{2}+r-\mu\right) +\pi\frac{\lambda}{Q}\int_r^\infty (x-r)f(x)\,dx
+$$
+
+The optimal policy is obtained by choosing the order quantity $Q$ and the reorder point $r$ that minimize the average annual variable cost $C(Q,r)$ (Muckstadt and Sapra, 2010, pp. 239, 242).
+
+In order to find the optimal order quantity $Q^*$ and reorder point $r^*$, Muckstadt and Sapra (2010, pp. 242–244) derive two conditions and use an iterative procedure to solve them. The procedure starts with the economic order quantity, determines a reorder point for the current order quantity, and then updates the order quantity using that reorder point.
+
+When lead-time demand is normally distributed, the expected number of backordered units per cycle can be calculated from the mean and standard deviation of lead-time demand and the reorder point $r$ (Muckstadt and Sapra, 2010, pp. 246–247).
+
+### Implementation in the prototype
+
+Like the procedure described by Muckstadt and Sapra (2010, p. 243), the prototype uses the economic order quantity to obtain an initial candidate. The prototype uses the annual cost of this candidate to set an upper bound for the search over feasible integer order quantities.
+
+For each order quantity considered, the prototype first finds the reorder point that minimizes cost when fractional values are allowed. It then evaluates the feasible integer values obtained by rounding down and up, along with any relevant bounds. It compares the resulting policies based on their annual ordering, holding, and shortage costs. When the search range contains more than 20,000 candidate order quantities, the prototype first searches at larger intervals and then evaluates the neighborhood of the best candidate more closely. The prototype selects the policy with the lowest annual cost among the candidates evaluated.
+
+The prototype can apply lower and upper bounds to the order quantity and the reorder point. It can also restrict the order quantity to multiples of a specified batch size. If a maximum inventory position $C$ is specified, the prototype enforces $Q+r\leq C$. Here, $Q+r$ represents the inventory position immediately after an order is placed at the reorder point $r$.
+
+As in the newsvendor model, the prototype assumes that users already have a demand forecast from an external forecasting system such as Q-Foundry. The forecast includes the forecast horizon, expected demand over that horizon, and demand quantiles for the same horizon. In the $(Q,r)$ model, the supplied quantiles are used to estimate demand variability. The prototype uses the estimated mean and standard deviation of lead-time demand to calculate the expected number of backordered units per cycle for each candidate reorder point $r$.
+
+The prototype also converts expected demand over the forecast horizon into annual demand by multiplying it by 365 and dividing it by the length of the forecast horizon in days. The prototype uses the annual demand to calculate the expected number of orders per year, $\lambda/Q$.
+
+The results view shows both the recommended order quantity $Q$ and reorder point $r$, along with the corresponding estimated annual cost, which includes ordering, holding, and shortage costs.
+
+
 
 ## References
 Mu, M., Chen, J., Yang, Y. and Guo, J. (2019). The multi-product newsvendor problem: Review and extensions. In: *2019 6th International Conference on Behavioral, Economic and Socio-Cultural Computing (BESC)*. IEEE, pp. 1–4.
