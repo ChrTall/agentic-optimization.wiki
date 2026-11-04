@@ -123,7 +123,7 @@ $$
 
 The optimal policy is obtained by choosing the order quantity $Q$ and the reorder point $r$ that minimize the average annual variable cost $C(Q,r)$ (Muckstadt and Sapra, 2010, pp. 239, 242).
 
-In order to find the optimal order quantity $Q^*$ and reorder point $r^*$, Muckstadt and Sapra (2010, pp. 242–244) derive two conditions and use an iterative procedure to solve them. The procedure starts with the economic order quantity, determines a reorder point for the current order quantity, and then updates the order quantity using that reorder point.
+In order to find the optimal order quantity $`Q^*`$ and reorder point $`r^*`$, Muckstadt and Sapra (2010, pp. 242–244) derive two conditions and use an iterative procedure to solve them. The procedure starts with the economic order quantity, determines a reorder point for the current order quantity, and then updates the order quantity using that reorder point.
 
 When lead-time demand is normally distributed, the expected number of backordered units per cycle can be calculated from the mean and standard deviation of lead-time demand and the reorder point $r$ (Muckstadt and Sapra, 2010, pp. 246–247).
 
@@ -146,7 +146,7 @@ The results view shows both the recommended order quantity $Q$ and reorder point
 ## References
 Mu, M., Chen, J., Yang, Y. and Guo, J. (2019). The multi-product newsvendor problem: Review and extensions. In: *2019 6th International Conference on Behavioral, Economic and Socio-Cultural Computing (BESC)*. IEEE, pp. 1–4.
 
-Muckstadt, J. A. and Sapra, A. (2010). EOQ Model. In: *Principles of Inventory Management*. Springer Series in Operations Research and Financial Engineering. Springer, New York, NY, pp. 17–45. https://doi.org/10.1007/978-0-387-68948-7_2
+Muckstadt, J. A. and Sapra, A. (2010). *Principles of Inventory Management: When You Are Down to Four, Order More*. Springer Series in Operations Research and Financial Engineering. Springer, New York, NY. [https://doi.org/10.1007/978-0-387-68948-7](https://doi.org/10.1007/978-0-387-68948-7)
 
 Schweitzer, M. E. and Cachon, G. P. (2000). Decision bias in the newsvendor problem with a known demand distribution: Experimental evidence. *Management Science*, 46(3), pp. 404–420.
 
