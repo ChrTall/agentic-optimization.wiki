@@ -144,6 +144,8 @@ The results view shows both the recommended order quantity $Q$ and reorder point
 
 
 ## References
+Federgruen, A. and Zheng, Y.-S. (1992). An efficient algorithm for computing an optimal (r, Q) policy in continuous review stochastic inventory systems. *Operations Research*, 40(4), pp. 808–813.
+
 Mu, M., Chen, J., Yang, Y. and Guo, J. (2019). The multi-product newsvendor problem: Review and extensions. In: *2019 6th International Conference on Behavioral, Economic and Socio-Cultural Computing (BESC)*. IEEE, pp. 1–4.
 
 Muckstadt, J. A. and Sapra, A. (2010). *Principles of Inventory Management: When You Are Down to Four, Order More*. Springer Series in Operations Research and Financial Engineering. Springer, New York, NY. [https://doi.org/10.1007/978-0-387-68948-7](https://doi.org/10.1007/978-0-387-68948-7)
