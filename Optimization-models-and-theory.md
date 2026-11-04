@@ -13,7 +13,7 @@ The Economic Order Quantity (EOQ) model determines an order quantity for repleni
 
 The classical formulation assumes a fixed cost per order, a constant unit purchase price, and a constant annual holding cost per unit. Lead time is known and deterministic, all parameters remain unchanged over an infinite planning horizon, and all demand must be satisfied on time (Muckstadt and Sapra, 2010, pp. 18–19).
 
-The aim is to determine the order quantity that minimizes the sum of annual purchasing, ordering, and inventory holding costs. The corresponding cost function is expressed as follows (Muckstadt and Sapra, 2010, p. 19, Eq. 2.1):
+The aim is to determine the order quantity that minimizes the sum of annual purchasing, ordering, and inventory holding costs. The corresponding cost function is expressed as follows (Muckstadt and Sapra, 2010, p. 19):
 
 $$
 \min_{Q>0} Z(Q) = C\lambda + \frac{K\lambda}{Q} + \frac{ICQ}{2}
@@ -21,7 +21,7 @@ $$
 
 where $Q$ denotes the order quantity, $\lambda$ annual demand, $C$ the unit purchase price, $K$ the fixed ordering cost, and $I$ the annual holding-cost rate per monetary unit invested in inventory. The term $ICQ/2$ represents the annual inventory holding cost.
 
-Purchasing costs are independent of the order quantity $Q$ and therefore do not affect its optimal value. Differentiating the cost function with respect to $Q$ and setting the derivative equal to zero yields the optimal order quantity (Muckstadt and Sapra, 2010, p. 19, Eq. 2.2):
+Purchasing costs are independent of the order quantity $Q$ and therefore do not affect its optimal value. Differentiating the cost function with respect to $Q$ and setting the derivative equal to zero yields the optimal order quantity (Muckstadt and Sapra, 2010, p. 19):
 
 $$
 Q^*=\sqrt{\frac{2K\lambda}{IC}}
