@@ -101,7 +101,7 @@ The prototype constructs demand scenarios in the [forecast adapter](https://gith
 
 ## Continuous-review (Q,R)
 
-A $(Q,r)$ inventory policy, also known as a reorder point–order quantity policy, specifies when to place a replenishment order and how many units to order. The inventory position is monitored continuously. It is calculated by adding the units on order to the units on hand and subtracting any backorders. When the inventory position falls to the reorder point $r$, a replenishment order for a fixed quantity of $Q$ units is placed (Federgruen and Zheng, 1992).
+A $(Q,r)$ inventory policy, also known as a reorder point/order quantity policy, specifies when to place a replenishment order and how many units to order. The inventory position is monitored continuously. It is calculated by adding the units on order to the units on hand and subtracting any backorders. When the inventory position falls to the reorder point $r$, a replenishment order for a fixed quantity of $Q$ units is placed (Federgruen and Zheng, 1992).
 
 Once the inventory position reaches the reorder point $r$, the number of units backordered in that cycle depends on demand before the replenishment order arrives. Let $x$ denote demand during this lead time. Under the model assumptions, backorders occur only if $x>r$, in which case $x-r$ units are backordered (Muckstadt and Sapra, 2010, p. 241).
 
