@@ -118,7 +118,7 @@ To calculate holding costs, Muckstadt and Sapra (2010, pp. 241–242) approximat
 The average annual variable cost $C(Q,r)$ is the sum of the ordering, holding, and shortage costs described above (Muckstadt and Sapra, 2010, p. 242).
 
 $$
-C(Q,r)=K\frac{\lambda}{Q} +h\left(\frac{Q}{2}+r-\mu\right) +\pi\frac{\lambda}{Q}\int_r^\infty (x-r)f(x)\,dx
+C(Q,r)=\frac{\lambda}{Q}K+h\left[\frac{Q}{2}+r-\mu\right]+\frac{\pi\lambda}{Q}\int_r^\infty (x-r)f(x)\,dx
 $$
 
 The optimal policy is obtained by choosing the order quantity $Q$ and the reorder point $r$ that minimize the average annual variable cost $C(Q,r)$ (Muckstadt and Sapra, 2010, pp. 239, 242).
