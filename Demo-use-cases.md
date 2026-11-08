@@ -26,7 +26,7 @@ For the prototype, the numerical monetary values are retained and interpreted in
 
 **Initial chat input**
 
-> Wir verkaufen Weihnachtsbäume in einer einzigen Saison. Wir müssen vor Saisonbeginn bestellen und können während der Saison nicht nachbestellen. Wir wissen noch nicht, wie viele Bäume wir verkaufen werden. Unser Lieferant kann uns höchstens 250 Bäume liefern. Wie viele Bäume sollten wir bestellen, um einen möglichst hohen Gewinn zu erzielen?
+> Wir verkaufen Weihnachtsbäume in einer einzigen Saison. Wir müssen vor Saisonbeginn bestellen und können während der Saison nicht nachbestellen. Wir wissen noch nicht, wie viele Bäume wir verkaufen werden. Der Lieferant gibt eine Höchstbestellmenge von 250 Bäumen vor. Wie viele Bäume sollten wir bestellen, um einen möglichst hohen Gewinn zu erzielen?
 
 **Business settings to confirm**
 
