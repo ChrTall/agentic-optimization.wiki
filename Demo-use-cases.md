@@ -22,7 +22,7 @@ The Newsvendor example below, including salvage value and a maximum order quanti
 
 This example is adapted from Choi (2022, pp. 21–22). The original example uses a discrete demand distribution and specifies a selling price of $25, a purchase cost of $10, and a salvage value of $3 per tree.
 
-For the prototype, the numerical monetary values are retained and interpreted in euros. The expected demand and the three demand quantiles are derived from the discrete demand distribution in Table 1. The demo uses a forecast horizon of 55 days and adds a maximum order quantity of 250 trees.
+For the prototype, the numerical monetary values are retained and interpreted in euros. The expected demand and the three demand quantiles are derived from the discrete demand distribution in Table 1 (Choi, 2022, p. 21). The demo uses a forecast horizon of 55 days and adds a maximum order quantity of 250 trees.
 
 **Initial chat input**
 
