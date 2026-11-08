@@ -28,7 +28,7 @@ The theoretical assumptions and literature for each model are described in [Opti
 
 **Component-based model preparation.** The revised architecture combines a registered core model with compatible components for costs, revenues and operational constraints. Information from the chat can help identify relevant components, while users can review the inputs and add supported optional components in the input form. Before calculation, the application checks the resulting model and its required inputs. This provides more flexibility without allowing arbitrary combinations.
 
-**Deferred document upload.** We also experimented with uploading documents to extract information such as supplier terms or forecast data. After the substantial redesign of the modeling system, we prioritized a reliable core workflow within the available development time. We therefore left document upload out of the final prototype; it remains a possible future extension.
+**Deferred document upload.** We also experimented with uploading documents to extract information such as supplier terms or forecast data. After the substantial redesign of the modeling system, we prioritized a reliable core workflow within the available development time. We therefore left document upload out of the final prototype. It remains a possible future extension.
 
 ## References
 
