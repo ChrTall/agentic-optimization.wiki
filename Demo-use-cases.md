@@ -69,7 +69,7 @@ The entered expected demand of 276 is compared with the mean of the quantile-bas
 
 ## Multi-product Newsvendor with a Shared Purchasing Budget (Adapted from Chen and Chen, 2010)
 
-Chen and Chen (2010, pp. 435–436) present a single-period inventory problem with four products and normally distributed demand. The objective is to maximize total expected profit subject to a shared budget constraint of $350,000. Table 1 of the article provides the product parameters, and Table 4 reports the results for the budget-constrained case.
+Chen and Chen (2010) present a single-period inventory problem with four products and normally distributed demand. The objective is to maximize total expected profit subject to a shared budget constraint of $350,000. Table 1 of the article provides the product parameters, and Table 4 reports the results for the budget-constrained case.
 
 For the prototype, the numerical monetary values are retained and interpreted in euros. The 10th, 50th, and 90th percentiles of each demand distribution are calculated from the means and standard deviations in the article. A forecast horizon of 30 days is assumed for the entire selling period.
 
@@ -137,7 +137,7 @@ Under **Angaben zur Berechnung**, enter one row per product. Use the columns in 
 | 3 | 12.070,88 | 12.160 |
 | 4 | 5.432,52 | 5.322 |
 
-Chen and Chen (2010, p. 436) report a total expected profit of $180,723.52. They calculate expected profit using the full normal demand distributions. The prototype takes the expected demand, demand quantiles, and forecast horizon as inputs. It uses the three supplied quantiles per product to construct a discrete approximation with 100 demand values. This approximation helps explain why the prototype returns different order quantities and an expected total profit of €182,759.39.
+Chen and Chen (2010) report a total expected profit of $180,723.52. They calculate expected profit using the full normal demand distributions. The prototype takes the expected demand, demand quantiles, and forecast horizon as inputs. It uses the three supplied quantiles per product to construct a discrete approximation with 100 demand values. This approximation helps explain why the prototype returns different order quantities and an expected total profit of €182,759.39.
 
 
 
