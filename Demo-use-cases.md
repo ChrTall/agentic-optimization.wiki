@@ -67,6 +67,80 @@ The maximum order quantity of 250 is therefore binding:
 
 The entered expected demand of 276 is compared with the mean of the quantile-based distribution, and both are displayed in the result. If they differ by more than 25%, validation flags the inputs as inconsistent.
 
+## Multi-product Newsvendor with a Shared Purchasing Budget (Adapted from Chen and Chen, 2010)
+
+Chen and Chen (2010, pp. 435–436) present a single-period inventory problem with four products and normally distributed demand. The objective is to maximize total expected profit subject to a shared budget constraint of $350,000. Table 1 of the article provides the product parameters, and Table 4 reports the results for the budget-constrained case.
+
+For the prototype, the numerical monetary values are retained and interpreted in euros. The 10th, 50th, and 90th percentiles of each demand distribution are calculated from the means and standard deviations in the article. A forecast horizon of 30 days is assumed for the entire selling period.
+
+**Initial chat input**
+
+> „Wir verkaufen in dieser Saison vier verschiedene Produkte und wissen noch nicht, wie gut sich jedes davon verkaufen wird. Unsere Lieferanten brauchen lange für die Lieferung und haben nur begrenzte Mengen verfügbar. Deshalb müssen wir vor Saisonbeginn bestellen. Während der Saison können wir nicht nachbestellen. Für den Einkauf aller vier Produkte stehen uns insgesamt höchstens 350.000 Euro zur Verfügung. Wie viele Stück sollten wir von jedem Produkt bestellen, um insgesamt möglichst viel Gewinn zu erzielen?“
+
+If the chat assistant asks for confirmation or additional information, confirm or complete the following business settings:
+
+| Geschäftliche Angabe | Zu bestätigende Einstellung |
+|---|---|
+| Gesuchte Empfehlung | Bestellmenge bestimmen |
+| Produktumfang | Für mehrere Produkte |
+| Ziel | Erwarteten Gesamtgewinn maximieren |
+| Beschaffung | Einmal vor dem Verkaufszeitraum |
+| Nachbestellungen während des Verkaufszeitraums | Ausgeschlossen |
+
+**Numerical inputs (“3 Modellinput”)**
+
+Under **Angaben zur Berechnung**, enter one row per product. Use the columns in the order shown below, then click **Angaben prüfen**.
+
+| Produkt | Erwartete Nachfrage | Nachfragequantile | Prognosezeitraum | Verkaufspreis | Einkaufskosten |
+|---|---:|---|---:|---:|---:|
+| Produkt 1 | 8.000 | `0.1: 4155.35; 0.5: 8000; 0.9: 11844.65` | 30 Tage | 9 € | 3 € |
+| Produkt 2 | 10.000 | `0.1: 6924.28; 0.5: 10000; 0.9: 13075.72` | 30 Tage | 12 € | 8 € |
+| Produkt 3 | 13.000 | `0.1: 10436.90; 0.5: 13000; 0.9: 15563.10` | 30 Tage | 20 € | 15 € |
+| Produkt 4 | 5.000 | `0.1: 3718.45; 0.5: 5000; 0.9: 6281.55` | 30 Tage | 36,50 € | 12 € |
+
+**Additional inputs after clicking “Angaben prüfen”**
+
+1. Under **Zusätzliche Bausteine**, select **Restwerterlös** (salvage value). Enter the following values.
+
+   | Produkt | Restwert pro unverkauftem Stück |
+   |---|---:|
+   | Produkt 1 | 2 € |
+   | Produkt 2 | 1 € |
+   | Produkt 3 | 5 € |
+   | Produkt 4 | 1 € |
+
+2. Under **Zusätzliche Bausteine**, select **Fehlmengenkosten** (additional shortage costs). Enter the following values.
+
+   | Produkt | Zusätzliche Fehlmengenkosten pro unbedientem Stück |
+   |---|---:|
+   | Produkt 1 | 10 € |
+   | Produkt 2 | 12 € |
+   | Produkt 3 | 22 € |
+   | Produkt 4 | 25 € |
+
+3. Check that the shared purchasing budget is set to **€350 000** for all four products combined. If the budget component is missing, select **Gemeinsames Beschaffungsbudget** (shared purchasing budget) under **Zusätzliche Bausteine**. If the amount is missing or incorrect, set it to **€350,000**.
+
+**Expected prototype results**
+
+| Ergebnis | Erwarteter Wert |
+|---|---:|
+| Grundmodell | Einperiodiges Newsvendor-Modell |
+| Berechnungsmethode | Lineare Optimierung |
+| Erwarteter Gesamtgewinn | 182.759,39 € |
+
+**Comparison with the published results**
+
+| Produkt | Bestellmenge im Prototyp | Bestellmenge laut Chen and Chen |
+|---|---:|---:|
+| 1 | 10.643,16 | 10.220 |
+| 2 | 8.977,14 | 9.133 |
+| 3 | 12.070,88 | 12.160 |
+| 4 | 5.432,52 | 5.322 |
+
+Chen and Chen (2010, p. 436) report a total expected profit of $180,723.52. They calculate expected profit using the full normal demand distributions. The prototype takes the expected demand, demand quantiles, and forecast horizon as inputs. It uses the three supplied quantiles per product to construct a discrete approximation with 100 demand values. This approximation helps explain why the prototype returns different order quantities and an expected total profit of €182,759.39.
+
+
+
 ## EOQ: E-Bikes at Bike-World
 
 ### Enter in the Chatbot
@@ -186,6 +260,9 @@ $$
 The same approximation is also given in the [LINDO chapter on the Q–R model](https://www.lindo.com/downloads/LINGO_text/Chapter17.pdf).
 
 Because the integer search directly compares the costs for $R = 66$ and $R = 67$, its result is slightly lower than simply rounding up to $R = 67$, which yields €14,011.42.
+
+## References
+Chen, L.-H. and Chen, Y.-C. (2010). A multiple-item budget-constraint newsboy problem with a reservation policy. *Omega*, 38(6), pp. 431–439. [https://doi.org/10.1016/j.omega.2009.10.007](https://doi.org/10.1016/j.omega.2009.10.007)
 
 ## Related Pages
 
