@@ -2,8 +2,9 @@
 
 ## Scope and terminology
 
-TODO: Define model cores, objective components, constraints,
-forecast inputs, and decision variables.
+This page describes the three inventory models implemented in the prototype. The Economic Order Quantity (EOQ) model determines an order quantity for recurring replenishment under constant demand (Muckstadt and Sapra, 2010, pp. 17–19). The single-period newsvendor model determines an order quantity for one selling period under uncertain demand (Schweitzer and Cachon, 2000). The continuous-review (Q,r) model determines a fixed order quantity and a reorder point for recurring replenishment under uncertain demand (Federgruen and Zheng, 1992).
+
+Each model section first presents the theoretical formulation and then explains how it is implemented in the prototype, including how forecast inputs are used and how constraints are handled. For example inputs and expected results, see [Demo use cases](Demo-use-cases).
 
 ## Economic Order Quantity (EOQ)
 
