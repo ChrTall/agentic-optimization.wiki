@@ -140,6 +140,44 @@ Under **Angaben zur Berechnung**, enter one row per product. Use the columns in 
 Chen and Chen (2010) report a total expected profit of $180,723.52. They calculate expected profit using the full normal demand distributions. The prototype takes the expected demand, demand quantiles, and forecast horizon as inputs. It uses the three supplied quantiles per product to construct a discrete approximation with 100 demand values. This approximation helps explain why the prototype returns different order quantities and an expected total profit of €182,759.39.
 
 
+## EOQ example based on Muckstadt and Sapra (2010, pp. 19–20)
+
+Muckstadt and Sapra (2010, pp. 19–20) present an example of an office supplies store with a constant demand of 10 boxes of pencils per week. Each box costs $5 to purchase, each order incurs a fixed cost of $10, and the annual holding-cost rate is 20%. Assuming 52 weeks per year, annual demand is 520 boxes.
+
+The example is adapted to the prototype by retaining the numerical monetary values and interpreting them in euros. The holding-cost rate is converted into an annual holding cost of €1 per box, calculated as €5 × 0.20. We assume that a forecast provides an expected demand of 520 boxes over a forecast horizon of 365 days.
+
+**Initial chat input**
+
+> „Wir betreiben einen Bürobedarfsladen und verkaufen Bleistiftschachteln. Bisher bestellen wir nach Gefühl. Jetzt möchten wir herausfinden, wie viele Schachteln wir jeweils bestellen sollten, damit unsere jährlichen Bestell- und Lagerhaltungskosten möglichst niedrig sind.“
+
+**Business settings to confirm**
+
+If the chat assistant asks for confirmation or additional information, confirm or complete the following business settings:
+
+| **Geschäftliche Angabe** | **Zu bestätigende Einstellung** |
+|---|---|
+| Gesuchte Empfehlung | Bestellmenge bestimmen |
+| Produktumfang | Für ein Produkt |
+| Ziel | Gesamtkosten reduzieren |
+| Beschaffung | Regelmäßig nachbestellt |
+
+**Numerical inputs (“3 Modellinput”)**
+
+**Enter the following values in the chat or in the numerical input form.**
+
+| **Input** | **Value** |
+|---|---|
+| Expected demand | 520 boxes |
+| Forecast horizon | 365 days |
+| Fixed ordering cost per order | 10 € |
+| Annual holding cost per box | 1 € |
+
+| **Ergebnis** | **Erwarteter Wert** |
+|---|---|
+| Grundmodell | Wirtschaftliche Bestellmenge (EOQ) |
+| Bestellmenge | 102 Schachteln |
+| Jährliche Bestell- und Lagerkosten | ca. 101,98 € |
+
 
 ## EOQ: E-Bikes at Bike-World
 
@@ -263,6 +301,8 @@ Because the integer search directly compares the costs for $R = 66$ and $R = 67$
 
 ## References
 Chen, L.-H. and Chen, Y.-C. (2010). A multiple-item budget-constraint newsboy problem with a reservation policy. *Omega*, 38(6), pp. 431–439. [https://doi.org/10.1016/j.omega.2009.10.007](https://doi.org/10.1016/j.omega.2009.10.007)
+
+Muckstadt, J. A. and Sapra, A. (2010). *Principles of Inventory Management: When You Are Down to Four, Order More*. Springer Series in Operations Research and Financial Engineering. Springer. [https://doi.org/10.1007/978-0-387-68948-7](https://doi.org/10.1007/978-0-387-68948-7)
 
 ## Related Pages
 
