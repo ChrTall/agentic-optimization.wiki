@@ -18,54 +18,57 @@ The generated input form is then used to review and correct the extracted values
 
 The Newsvendor example below, including salvage value and a maximum order quantity, is suitable for a complete end-to-end demonstration.
 
-## Newsvendor: Christmas Trees
+## Single-product Newsvendor with a Maximum Order Quantity (Adapted from Choi, 2022)
 
-### Enter in the Chatbot
+This example is adapted from Choi (2022, pp. 21–22). The original example uses a discrete demand distribution and specifies a selling price of $25, a purchase cost of $10, and a salvage value of $3 per tree.
 
-> Wir verkaufen Weihnachtsbäume in einer einzigen Saison und bestellen sie einmal vor Saisonbeginn. Während der Saison können wir nicht nachbestellen. Die Nachfrage ist unsicher. Ein Baum wird für 25 € verkauft und kostet im Einkauf 10 €. Nicht verkaufte Bäume können nach der Saison noch für 3 € pro Baum verwertet werden. Wir möchten die Bestellmenge finden, mit der wir voraussichtlich den höchsten Gewinn erzielen. Zusätzlich dürfen höchstens 250 Weihnachtsbäume bestellt werden.
+For the prototype, the numerical monetary values are retained and interpreted in euros. The expected demand and the three demand quantiles are derived from the discrete demand distribution in Table 1. The demo uses a forecast horizon of 55 days and adds a maximum order quantity of 250 trees.
 
-If clarification is requested, confirm that:
+**Initial chat input**
 
-- One order is placed before the season.
-- Replenishment is not possible during the season.
+> Wir verkaufen Weihnachtsbäume in einer einzigen Saison. Wir müssen vor Saisonbeginn bestellen und können während der Saison nicht nachbestellen. Wir wissen noch nicht, wie viele Bäume wir verkaufen werden. Unser Lieferant kann uns höchstens 250 Bäume liefern. Wie viele Bäume sollten wir bestellen, um einen möglichst hohen Gewinn zu erzielen?
 
-### Form Values
+**Business settings to confirm**
 
-| German field label | Meaning | Input |
-| --- | --- | ---: |
-| Erwartete Nachfrage | Expected demand | 276 |
-| Nachfragequantile | Demand quantiles | `0.1: 150; 0.5: 300; 0.9: 350` |
-| Prognosezeitraum | Forecast horizon | 55 days |
-| Verkaufspreis pro Baum | Selling price per tree | €25 |
-| Einkaufskosten pro Baum | Purchase cost per tree | €10 |
-| Restwert pro unverkauftem Baum | Salvage value per unsold tree | €3 |
-| Höchstbestellmenge | Maximum order quantity | 250 trees |
+If the chat assistant asks for confirmation or additional information, confirm or complete the following business settings:
 
-### Review Before Calculating
+| **Geschäftliche Angabe** | **Zu bestätigende Einstellung** |
+|---|---|
+| Gesuchte Empfehlung | Bestellmenge bestimmen |
+| Produktumfang | Für ein Produkt |
+| Ziel | Erwarteten Gewinn maximieren |
+| Beschaffung | Einmal vor dem Verkaufszeitraum |
+| Nachbestellungen während des Verkaufszeitraums | Ausgeschlossen |
 
-Check that the model includes:
+**Numerical inputs (“3 Modellinput”)**
 
-- Sales revenue.
-- Purchase costs.
-- **Salvage revenue**.
-- The **maximum order quantity of 250 trees**.
+Enter the following values in the chat or in the numerical input form.
 
-### Expected Result
+| **Eingabe** | **Wert** |
+|---|---:|
+| Erwartete Nachfrage (expected demand) | 276 Bäume |
+| Nachfragequantile (demand quantiles) | `0.1: 150; 0.5: 300; 0.9: 350` |
+| Prognosezeitraum (forecast horizon) | 55 Tage |
+| Verkaufspreis pro Baum (selling price per tree) | 25 € |
+| Einkaufskosten pro Baum (purchase cost per tree) | 10 € |
 
-From the three quantiles, the application constructs a piecewise-linear demand distribution with 100 equally likely scenarios and a mean of approximately 268.75.
+**Additional inputs**
 
-Without the maximum order quantity, the optimal order quantity would be approximately 323 trees. The critical ratio is:
+1. Under **Zusätzliche Bausteine**, select **Restwerterlös** (salvage value) and enter **€3 per unsold tree**.
+2. Check that the maximum order quantity is set to **250 trees**. If the component is missing, select **Höchstbestellmenge** (maximum order quantity) under **Zusätzliche Bausteine**. If the quantity is missing or incorrect, set it to **250**.
 
-$$
-\frac{25 - 10}{25 - 3} \approx 0.68
-$$
+**Expected prototype results**
 
-The maximum order quantity of 250 is therefore binding:
+| **Ergebnis** | **Erwarteter Wert** |
+|---|---:|
+| Grundmodell | Einperiodiges Newsvendor-Modell |
+| Berechnungsmethode | Lineare Optimierung |
+| Empfohlene Bestellmenge | 250 Bäume |
+| Erwarteter Gewinn | 3.195,46 € |
 
-- **Recommended order quantity:** 250 trees
-- **Expected profit:** €3,195.46
+**Comparison with the published results**
 
-The entered expected demand of 276 is compared with the mean of the quantile-based distribution, and both are displayed in the result. If they differ by more than 25%, validation flags the inputs as inconsistent.
+Choi (2022, p. 21) identifies 300 trees as the profit-maximizing order quantity for the original discrete demand distribution. The prototype constructs 100 equally weighted demand values from the three supplied quantiles. Without the maximum order quantity, the prototype would recommend approximately 323 trees. With the maximum order quantity of 250 trees, the constraint is binding.
 
 ## Multi-product Newsvendor with a Shared Purchasing Budget (Adapted from Chen and Chen, 2010)
 
@@ -301,6 +304,8 @@ Because the integer search directly compares the costs for $R = 66$ and $R = 67$
 
 ## References
 Chen, L.-H. and Chen, Y.-C. (2010). A multiple-item budget-constraint newsboy problem with a reservation policy. *Omega*, 38(6), pp. 431–439. [https://doi.org/10.1016/j.omega.2009.10.007](https://doi.org/10.1016/j.omega.2009.10.007)
+
+Choi, S. (2022). Single-Period Capacity and Demand Allocation Decision Making under Uncertainty. In: García Márquez, F. P. (ed.), *Advances in Decision Making*. IntechOpen. [https://doi.org/10.5772/intechopen.98777](https://doi.org/10.5772/intechopen.98777)
 
 Muckstadt, J. A. and Sapra, A. (2010). *Principles of Inventory Management: When You Are Down to Four, Order More*. Springer Series in Operations Research and Financial Engineering. Springer. [https://doi.org/10.1007/978-0-387-68948-7](https://doi.org/10.1007/978-0-387-68948-7)
 
