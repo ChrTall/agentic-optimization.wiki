@@ -16,6 +16,7 @@ see the [README](https://github.com/ChrTall/agentic-optimization#readme).
 ## Understanding the models
 
 - [Optimization models and theory](Optimization-models-and-theory)
+- [Model scope and prototype evolution](Model-Scope-and-Prototype-Evolution)
 
 ## Developing and extending the application
 
