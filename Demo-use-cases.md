@@ -6,17 +6,13 @@ The explanations are in English. Copyable prompts and interface labels remain in
 
 ## Preparing a Demonstration
 
-The **Problembeschreibung** (“Problem Description”) form provides the natural-language source for the problem definition. A complete example should include:
+Start by entering the text under **Initial chat input** in the chat. If the assistant asks for confirmation or additional information, use the business settings listed in the example.
 
-- The business situation and model structure.
-- The required model parameters.
-- Any optional operational constraints.
+Under **Angaben zur Berechnung**, review any prefilled values and enter the missing inputs. For the multi-product example, enter one row per product and click **Angaben prüfen** before adding the optional components.
 
-The generated input form is then used to review and correct the extracted values.
+Use **Zusätzliche Bausteine** to add any components specified in the example, such as salvage value, shortage costs, a maximum order quantity, or a shared purchasing budget. Check any values the assistant has already filled in.
 
-> **Note on prefilled values:** Both optional constraint values and model parameters defined in `REQUIRED_FIELDS` are extracted from the free text as unconfirmed candidates. Under **Angaben zur Berechnung**, review all extracted values and confirm them using **Eingaben prüfen**. Missing or ambiguous values remain blank and can be entered manually.
-
-The Newsvendor example below, including salvage value and a maximum order quantity, is suitable for a complete end-to-end demonstration.
+Review the complete inputs before running the calculation, then compare the results with the expected prototype results for the example.
 
 ## Single-product Newsvendor with a Maximum Order Quantity (Adapted from Choi, 2022)
 
