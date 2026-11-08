@@ -12,6 +12,7 @@
 ## Models
 
 - [Models and theory](Optimization-models-and-theory)
+- [Model scope and prototype evolution](https://github.com/ChrTall/agentic-optimization/wiki/Model-Scope-and-Prototype-Evolution)
 
 ## Development
 
