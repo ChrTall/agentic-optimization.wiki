@@ -165,12 +165,12 @@ If the chat assistant asks for confirmation or additional information, confirm o
 
 **Enter the following values in the chat or in the numerical input form.**
 
-| **Input** | **Value** |
-|---|---|
-| Expected demand | 520 boxes |
-| Forecast horizon | 365 days |
-| Fixed ordering cost per order | 10 € |
-| Annual holding cost per box | 1 € |
+| **Eingabe** | **Wert** |
+|---|---:|
+| Erwartete Nachfrage (expected demand) | 520 Schachteln |
+| Prognosezeitraum (forecast horizon) | 365 Tage |
+| Bestellkosten pro Bestellung (fixed ordering cost per order) | 10 € |
+| Lagerhaltungskosten pro Einheit und Jahr (annual holding cost per box) | 1 € |
 
 | **Ergebnis** | **Erwarteter Wert** |
 |---|---|
