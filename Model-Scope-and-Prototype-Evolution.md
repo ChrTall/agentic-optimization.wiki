@@ -20,6 +20,18 @@ The theoretical assumptions and literature for each model are described in [Opti
 
 **Architectural response.** After discussing the feedback within the team, we decided to redesign the model-building workflow around registered core models and reusable components. This required substantial changes to the existing prototype. EOQ, newsvendor and (Q,r) remained as core models, providing the essential mathematical structure and assumptions. Where supported, compatible components could then add objective terms or constraints without requiring a separate variant for every combination. The application still validates which components can be used with each core model; it is not a system for combining arbitrary mathematical elements.
 
+**Why we use predefined components instead of letting the LLM generate optimization models from scratch.**
+
+In the prototype, the LLM helps identify suitable core models, such as EOQ, newsvendor, and continuous-review (Q,r), and suggests relevant components. Each core model defines the mathematical structure of the optimization problem, and each component has a predefined mathematical meaning and a registered implementation. Depending on the core model, confirmed compatible components can add constraints, such as a shared purchasing budget or a maximum inventory position, or add terms to the objective function, such as salvage revenue or additional shortage costs in the newsvendor model. The application uses these registered implementations to build and solve the selected model.
+
+However, the LLM does not generate new mathematical expressions for objective functions or constraints, nor does it generate solver code.
+
+Prior work illustrates why we chose to restrict the LLM's role:
+
+Kumar et al. (2025) found that GPT-4o did not yield a reasonable solution in their continuous newsvendor benchmark. Duan et al. (2025) illustrate LLM hallucination with an inventory example in which the model suggested setting the reorder point at 89 units, above the stated capacity of 80 units. Lian et al. (2026) show that LLM-generated optimization code can run and return a feasible solution for the generated model even when that model misrepresents the original problem. They call this a *silent failure*.
+
+Limiting the LLM’s role in model construction is therefore a design choice to avoid errors introduced by generating new formulas or solver code for each case. With registered implementations, we can test supported model and component combinations and build the same mathematical formulation from the same confirmed inputs and selections.
+
 **Interaction through the chat assistant.** To make the prototype more interactive, we replaced the separate free-text description field with a chat assistant. Users can describe their situation in several messages instead of preparing one complete problem statement. The assistant can ask follow-up questions, explain the current step and help enter values into the forms. The forms remain available so users can review and correct the information.
 
 **Forecast inputs.** The initial newsvendor implementation accepted demand scenarios and their probabilities directly. Following the agreement that we could assume users had access to a demand forecast, we changed the input interface to expected demand and a forecast horizon, together with demand quantiles where uncertainty matters. The prototype uses these inputs to approximate the demand information required by the selected model. This approximation is also a limitation when comparing results with studies that use a complete demand distribution. For examples of these forecast inputs, see [Demo use cases](Demo-use-cases).
@@ -38,7 +50,13 @@ Bendadou, A., Rekik, Y., Kalaï, R. and Jemai, Z. (2025). A guaranteed service m
 
 Chen, L.-H. and Chen, Y.-C. (2010). A multiple-item budget-constraint newsboy problem with a reservation policy. *Omega*, 38(6), pp. 431–439. [https://doi.org/10.1016/j.omega.2009.10.007](https://doi.org/10.1016/j.omega.2009.10.007)
 
+Duan, Y., Hu, Y. and Jiang, J. (2025). Ask, Clarify, Optimize: Human-LLM Agent Collaboration for Smarter Inventory Control. *arXiv preprint arXiv:2601.00121*. [https://arxiv.org/abs/2601.00121](https://arxiv.org/abs/2601.00121)
+
 Federgruen, A. and Zheng, Y.-S. (1992). An efficient algorithm for computing an optimal (r, Q) policy in continuous review stochastic inventory systems. *Operations Research*, 40(4), pp. 808–813.
+
+Kumar, A., Peng, T., Wu, Y. and Zeevi, A. (2025). Performance of LLMs on Stochastic Modeling Operations Research Problems: From Theory to Practice. In: *2025 Winter Simulation Conference (WSC)*. IEEE, pp. 2392–2403. [Conference paper](https://www.informs-sim.org/wsc25papers/con281.pdf)
+
+Lian, J. J., Sun, Y., Chen, H., Zhang, C., Qin, H. and Teo, C.-P. (2026). ReLoop: Structured Modeling and Behavioral Verification for Reliable LLM-Based Optimization. *arXiv preprint arXiv:2602.15983*. [https://arxiv.org/abs/2602.15983v6](https://arxiv.org/abs/2602.15983v6)
 
 Muckstadt, J. A. and Sapra, A. (2010). *Principles of Inventory Management: When You Are Down to Four, Order More*. Springer Series in Operations Research and Financial Engineering. Springer, New York, NY. [https://doi.org/10.1007/978-0-387-68948-7](https://doi.org/10.1007/978-0-387-68948-7)
 
