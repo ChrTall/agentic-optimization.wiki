@@ -22,7 +22,7 @@ The theoretical assumptions and literature for each model are described in [Opti
 
 **Why we use predefined components instead of letting the LLM generate optimization models from scratch.**
 
-In the prototype, the LLM helps identify suitable core models, such as EOQ, newsvendor, and continuous-review (Q,r), and suggests relevant components. Each core model defines the mathematical structure of the optimization problem, and each component has a predefined mathematical meaning and a registered implementation. Depending on the core model, confirmed compatible components can add constraints, such as a shared purchasing budget or a maximum inventory position, or add terms to the objective function, such as salvage revenue or additional shortage costs in the newsvendor model. The application uses these registered implementations to build and solve the selected model.
+In the prototype, the LLM helps identify suitable core models, such as EOQ, newsvendor, and continuous-review (Q,r), and suggests relevant components. Each core model defines the mathematical structure of the optimization problem, and each component has a predefined mathematical meaning and a registered implementation. Depending on the core model, confirmed compatible components can add constraints or terms to the objective function. For example, a shared purchasing budget or a maximum inventory position can be added as a constraint. In the newsvendor model, salvage revenue or additional shortage costs can be added to the objective function. The application uses these registered implementations to build and solve the selected model.
 
 However, the LLM does not generate new mathematical expressions for objective functions or constraints, nor does it generate solver code.
 
