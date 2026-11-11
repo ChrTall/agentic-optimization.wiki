@@ -9,7 +9,7 @@ deterministic code validates and calculates.</strong> Language models are used
 to understand the user's description, ask follow-up questions, suggest
 model components and explain results. They never generate formulas or
 solver code, and they never calculate the recommendation themselves
-(see <a href="https://claude.ai/chat/Model-Scope-and-Prototype-Evolution">Model scope and prototype evolution</a>).</p>
+(see the wiki page <em>Model scope and prototype evolution</em>).</p>
 <pre><code class="language-mermaid">flowchart TB
     UI["&lt;b&gt;User interface&lt;/b&gt; (Streamlit)&lt;br/&gt;app.py, agentic_optimization/ui/&lt;br/&gt;chat assistant + forms"]
     WF["&lt;b&gt;Workflow&lt;/b&gt; (LangGraph)&lt;br/&gt;graph.py, state.py&lt;br/&gt;event-routed state graph"]
@@ -49,14 +49,7 @@ tests/ | Automated tests.
 <h2>References</h2>
 <p>LangChain (n.d.). <em>LangGraph overview</em>. <a href="https://docs.langchain.com/oss/python/langgraph/overview">https://docs.langchain.com/oss/python/langgraph/overview</a></p>
 <p>Mitchell, S., O'Sullivan, M. and Dunning, I. (2011). <em>PuLP: A Linear Programming Toolkit for Python</em>. The University of Auckland. <a href="https://optimization-online.org/2011/09/3178/">https://optimization-online.org/2011/09/3178/</a></p>
-<p>Streamlit (n.d.). <em>Streamlit documentation</em>. <a href="https://docs.streamlit.io/">https://docs.streamlit.io</a></p>
-<h2>Related Pages</h2>
-<ul>
-<li><a href="https://claude.ai/chat/Extending-the-application">Extending the application</a></li>
-<li><a href="https://claude.ai/chat/Chat-assistant">Chat assistant</a></li>
-<li><a href="https://claude.ai/chat/Optimization-models-and-theory">Optimization models and theory</a></li>
-<li><a href="https://claude.ai/chat/Model-Scope-and-Prototype-Evolution">Model scope and prototype evolution</a></li>
-</ul></body></html># Application Architecture
+<p>Streamlit (n.d.). <em>Streamlit documentation</em>. <a href="https://docs.streamlit.io/">https://docs.streamlit.io</a></p></body></html># Application Architecture
 
 ## Overview
 
@@ -70,7 +63,7 @@ deterministic code validates and calculates.** Language models are used
 to understand the user's description, ask follow-up questions, suggest
 model components and explain results. They never generate formulas or
 solver code, and they never calculate the recommendation themselves
-(see [[Model scope and prototype evolution](https://claude.ai/chat/Model-Scope-and-Prototype-Evolution)](Model-Scope-and-Prototype-Evolution)).
+(see the wiki page *Model scope and prototype evolution*).
 
 ```mermaid
 flowchart TB
@@ -297,10 +290,10 @@ Each entry of `CORE_REGISTRY` (`models/core_registry.py`) bundles everything the
 
 ```python
 registered_core = CORE_REGISTRY.get(specification["core_id"])
-return registered_core["executor"](specification)
+return registered_core"executor"
 ```
 
-For the **newsvendor**, the executor builds a scenario-based linear program: the base builder creates the decision variables and the scenario balance constraints, and each active component adds its objective term or constraint through its `linear_builder`. The model is solved with PuLP and the CBC solver. **EOQ** and **(Q,r)** do not use linear programming. Their executors evaluate supported constraints directly in the analytical formula or the integer search (see [[Optimization models and theory](https://claude.ai/chat/Optimization-models-and-theory)](Optimization-models-and-theory)).
+For the **newsvendor**, the executor builds a scenario-based linear program: the base builder creates the decision variables and the scenario balance constraints, and each active component adds its objective term or constraint through its `linear_builder`. The model is solved with PuLP and the CBC solver. **EOQ** and **(Q,r)** do not use linear programming. Their executors evaluate supported constraints directly in the analytical formula or the integer search (see the wiki page *Optimization models and theory*).
 
 ### How results reach the UI
 
@@ -310,7 +303,7 @@ For the **newsvendor**, the executor builds a scenario-based linear program: the
 
 | Decision | Reason | Alternative not chosen |
 | --- | --- | --- |
-| Registered core models and components instead of LLM-generated formulations | Every possible model is implemented and tested in advance; no silent modeling errors (see [[Model scope and prototype evolution](https://claude.ai/chat/Model-Scope-and-Prototype-Evolution)](Model-Scope-and-Prototype-Evolution)) | Free generation of formulas or solver code by the LLM |
+| Registered core models and components instead of LLM-generated formulations | Every possible model is implemented and tested in advance; no silent modeling errors (see the wiki page *Model scope and prototype evolution*) | Free generation of formulas or solver code by the LLM |
 | Several narrow LLM steps instead of one general agent | Small tasks with a fixed JSON format are more reliable and can be validated and tested individually | One agent with tool access for the whole process |
 | Event-routed graph with short runs | Every step is explicit and can be interrupted for a clarification question; the state is serializable and testable | A long-running autonomous agent loop |
 | Verbatim evidence for every recognized value | Prevents the LLM from adding information the user did not provide; makes recognitions transparent | Accepting LLM output without evidence |
@@ -334,10 +327,3 @@ LangChain (n.d.). *LangGraph overview*. [https://docs.langchain.com/oss/python/l
 Mitchell, S., O'Sullivan, M. and Dunning, I. (2011). *PuLP: A Linear Programming Toolkit for Python*. The University of Auckland. [https://optimization-online.org/2011/09/3178/](https://optimization-online.org/2011/09/3178/)
 
 Streamlit (n.d.). *Streamlit documentation*. [https://docs.streamlit.io/](https://docs.streamlit.io)
-
-## Related Pages
-
-- [[Extending the application](https://claude.ai/chat/Extending-the-application)](Extending-the-application)
-- [[Chat assistant](https://claude.ai/chat/Chat-assistant)](Chat-assistant)
-- [[Optimization models and theory](https://claude.ai/chat/Optimization-models-and-theory)](Optimization-models-and-theory)
-- [[Model scope and prototype evolution](https://claude.ai/chat/Model-Scope-and-Prototype-Evolution)](Model-Scope-and-Prototype-Evolution)
