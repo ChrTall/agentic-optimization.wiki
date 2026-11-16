@@ -1,55 +1,4 @@
-<html><head></head><body><h1>Application Architecture</h1>
-<h2>Overview</h2>
-<p>The application uses Streamlit for its user interface and LangGraph
-to coordinate the optimization workflow. Business requirements are
-translated into structured model specifications, validated, and
-executed through registered optimization models.</p>
-<p>The architecture follows one guiding principle: <strong>the LLM proposes,
-deterministic code validates and calculates.</strong> Language models are used
-to understand the user's description, ask follow-up questions, suggest
-model components and explain results. They never generate formulas or
-solver code, and they never calculate the recommendation themselves
-(see the wiki page <em>Model scope and prototype evolution</em>).</p>
-<pre><code class="language-mermaid">flowchart TB
-    UI["User interface - Streamlit: app.py, ui package, chat assistant and forms"]
-    WF["Workflow - LangGraph: graph.py, state.py, event-routed state graph"]
-    AG["LLM-assisted steps - agents package: profile, core candidates, facts, components, explanations"]
-    MD["Deterministic model layer - models package: registries, validation, model building, execution"]
-    UI --&gt;|"event and state"| WF
-    WF --&gt; AG
-    WF --&gt; MD
-    AG --&gt;|"structured proposals with evidence"| MD
-    MD --&gt;|"validated specification and result"| UI
-</code></pre>
-<h2>Python package structure</h2>
-
-Location | Responsibility
--- | --
-app.py | Application entry point, session handling, and UI/workflow coordination.
-agentic_optimization/ui/ | Streamlit pages, forms, chat interface, and presentation builders.
-agentic_optimization/agents/ | LLM-assisted processing and workflow nodes.
-agentic_optimization/graph.py | LangGraph construction and event-based routing.
-agentic_optimization/state.py | Shared workflow state, events, statuses, and invalidation.
-agentic_optimization/models/ | Model definitions, registries, validation, compilation, and execution.
-agentic_optimization/configuration/ | Application configuration loading.
-agentic_optimization/llm/ | Model creation, response processing, evidence handling, and errors.
-agentic_optimization/i18n/ | Translation support.
-agentic_optimization/evaluation/ | Model-selection evaluation.
-tests/ | Automated tests.
-
-
-<p><strong>Current limitations</strong></p>
-<ul>
-<li>Only the three registered core models are supported. Other situations are recognized as unsupported rather than approximated.</li>
-<li>Constraints for EOQ and (Q,r) must be implemented separately in each executor. Registering compatibility alone does not add the mathematics.</li>
-<li>Several LLM steps run one after another during intake and model preparation, which leads to waiting times of several seconds.</li>
-<li>The deterministic mapping rules rely on German and English keywords and therefore do not cover every phrasing.</li>
-<li>The state lives in the Streamlit session. There is no persistence across sessions.</li>
-</ul>
-<h2>References</h2>
-<p>LangChain (n.d.). <em>LangGraph overview</em>. <a href="https://docs.langchain.com/oss/python/langgraph/overview">https://docs.langchain.com/oss/python/langgraph/overview</a></p>
-<p>Mitchell, S., O'Sullivan, M. and Dunning, I. (2011). <em>PuLP: A Linear Programming Toolkit for Python</em>. The University of Auckland. <a href="https://optimization-online.org/2011/09/3178/">https://optimization-online.org/2011/09/3178/</a></p>
-<p>Streamlit (n.d.). <em>Streamlit documentation</em>. <a href="https://docs.streamlit.io/">https://docs.streamlit.io</a></p></body></html># Application Architecture
+# Application Architecture
 
 ## Overview
 
@@ -326,4 +275,4 @@ LangChain (n.d.). *LangGraph overview*. [https://docs.langchain.com/oss/python/l
 
 Mitchell, S., O'Sullivan, M. and Dunning, I. (2011). *PuLP: A Linear Programming Toolkit for Python*. The University of Auckland. [https://optimization-online.org/2011/09/3178/](https://optimization-online.org/2011/09/3178/)
 
-Streamlit (n.d.). *Streamlit documentation*. [https://docs.streamlit.io/](https://docs.streamlit.io)
+Streamlit (n.d.). *Streamlit documentation*. [https://docs.streamlit.io](https://docs.streamlit.io)
