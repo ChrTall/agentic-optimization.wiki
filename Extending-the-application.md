@@ -1,26 +1,4 @@
-<html><head></head><body><h1>Extending the Application</h1>
-<p>This page explains how to add an optimization model, an objective or constraint component, an LLM provider, or a change to the interface. It assumes familiarity with the wiki page <em>Application architecture</em>, in particular the model specification and the registries.</p>
-<p>Most of the application is generated from the registries. A new core model or component automatically appears in the forms, is asked for by the chat assistant, is checked by the validator and is offered to the LLM through the model cards. In most cases, an extension therefore consists of <strong>implementing the mathematics, registering it and adding translations and tests</strong>.</p>
-<h2>Adding an optimization model</h2>
-<p>As a worked example, we outline a <strong>periodic-review (R,S) policy</strong>: every $R$ days, the inventory position is raised to an order-up-to level $S$. The application already asks whether inventory is reviewed continuously or periodically (<code>inventory_review</code>), but currently reports periodic review as unsupported.</p>
-<h3>1. Definition, assumptions, required inputs and output quantities</h3>
-<p>Create a module, e.g. <code>agentic_optimization/models/periodic_review/core.py</code>, with a <code>CORE_DEFINITION</code> of type <code>ModelCoreDefinition</code> (<code>models/types.py</code>):</p>
-
-Element | Content in the example
--- | --
-core_id | periodic_review_r_s
-Name, description, decision | Name shown to users; what is decided (review interval and order-up-to level)
-Assumptions | Statements the user may need to confirm, e.g. "Inventory is reviewed at fixed intervals."
-Required forecast fields | Expected demand, forecast horizon, quantiles
-Required facts | e.g. ordering cost, holding cost, shortage cost, lead time
-Required objective components | Cost components that must always be part of the objective
-Provided model quantities | Quantities that components can refer to, e.g. order_up_to_level
-
-
-<p>For changes that affect model selection, a new core model, changed prompts or a new LLM, also run the model-selection evaluation with a real API key:</p>
-<pre><code class="language-bash">uv run python -m agentic_optimization.evaluation.model_selection --repeats 3 --output report.json
-</code></pre>
-<p>It runs the descriptions in <code>evals/model_selection_cases.json</code> through the business intake and reports how often an accepted result is reached. Results and their interpretation are documented on the wiki page <em>Testing and evaluation</em>.</p></body></html># Extending the Application
+# Extending the Application
 
 This page explains how to add an optimization model, an objective or constraint component, an LLM provider, or a change to the interface. It assumes familiarity with the wiki page *Application architecture*, in particular the model specification and the registries.
 
@@ -90,14 +68,14 @@ The question planner (`models/core_question_planner.py`) then decides automatica
 
 ### 5. Compatible objective and constraint components
 
-In `models/component_registry.py`, add the new `core_id` to `compatible_core_ids` of every component the model supports. For models that are **not** solved as linear programs, the executor must also implement each supported constraint itself (see [[Adding an objective or constraint component](https://claude.ai/chat/2b3f24a9-5f6e-4ca3-912a-3032303af862?artifact=3e9d33aa-e793-4386-ab82-19a783775e89#adding-an-objective-or-constraint-component)](#adding-an-objective-or-constraint-component)).
+In `models/component_registry.py`, add the new `core_id` to `compatible_core_ids` of every component the model supports. For models that are **not** solved as linear programs, the executor must also implement each supported constraint itself (see [Adding an objective or constraint component](#adding-an-objective-or-constraint-component)).
 
 ### 6. Result presentation, tests and documentation
 
 - `ui/modular_result_builder.py`: labels for the objective value (`OBJECTIVE_LABELS_BY_CORE`) and any new metrics (`METRIC_LABELS`).
 - `i18n/en.py`: English translations of all new German texts (definition, assumptions, questions, errors, labels).
 - Tests under `tests/models/<model>/` for the executor and the validators, and a test that selects the model from a profile.
-- New descriptions in `evals/model_selection_cases.json` so that the [[model-selection evaluation](https://claude.ai/chat/2b3f24a9-5f6e-4ca3-912a-3032303af862?artifact=3e9d33aa-e793-4386-ab82-19a783775e89#verifying-an-extension)](#verifying-an-extension) covers the model.
+- New descriptions in `evals/model_selection_cases.json` so that the [model-selection evaluation](#verifying-an-extension) covers the model.
 - Documentation of theory and assumptions on the wiki page *Optimization models and theory*.
 
 ## Adding an objective or constraint component
@@ -199,7 +177,7 @@ The application currently supports OpenAI, Anthropic and Groq through LangChain.
 | Configuration example | `example.env`, README | Document `LLM_PROVIDER`, `LLM_MODEL` and any special options. |
 | Tests | `tests/configuration/test_llm_config.py`, `tests/llm/test_errors.py` | Test that the provider is accepted, that options are passed correctly (mock `init_chat_model`) and that its errors are classified. |
 
-Using another model of an existing provider requires no code change. Only `LLM_MODEL` in the `.env` changes. All prompts expect JSON responses. A new model should be checked with the [[model-selection evaluation](https://claude.ai/chat/2b3f24a9-5f6e-4ca3-912a-3032303af862?artifact=3e9d33aa-e793-4386-ab82-19a783775e89#verifying-an-extension)](#verifying-an-extension) before it is used.
+Using another model of an existing provider requires no code change. Only `LLM_MODEL` in the `.env` changes. All prompts expect JSON responses. A new model should be checked with the [model-selection evaluation](#verifying-an-extension) before it is used.
 
 ## Extending the interface
 
