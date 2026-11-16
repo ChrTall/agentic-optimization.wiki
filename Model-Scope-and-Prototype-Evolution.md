@@ -42,6 +42,27 @@ Limiting the LLM’s role in model construction is therefore a design choice to 
 
 **Deferred document upload.** We also experimented with uploading documents to extract information such as supplier terms or forecast data. After the substantial redesign of the modeling system, we prioritized a reliable core workflow within the available development time. We therefore left document upload out of the final prototype. It remains a possible future extension.
 
+
+## Discussion
+
+The prototype focuses on three distinct ordering situations. It supports recurring orders under relatively stable demand, one-time orders under uncertain demand, and ongoing replenishment under uncertain demand. The [Demo use cases](Demo-use-cases) show how the prototype handles these different situations.
+
+As discussed in the model scope section, we prioritized a working end-to-end workflow for these three situations, from the initial problem description through input review to a calculated recommendation.
+
+If new inventory models or extensions to existing models are needed, the prototype can be extended as described in [Extending the application](Extending-the-application). Other types of inventory models can be covered by adding new core models. Existing models can also be adapted to further business requirements by adding compatible terms to the objective function or introducing additional constraints.
+
+Limiting the LLM’s role in model construction allows us to test supported combinations of core models and components with fixed inputs. Given the same confirmed model, components, and input values, the prototype builds the same mathematical formulation. As discussed above, relying on an LLM to formulate or solve optimization problems directly can lead to hallucinations, such as recommending an infeasible reorder point, or to silent failures, where generated code runs successfully but solves a misformulated problem. We see a possible implication for user experience. If hallucinations or silent failures lead to inconsistent recommendations for the same inputs, users might lose trust in the system, which could affect their satisfaction and willingness to use it.
+
+As mentioned above, we designed the prototype on the assumption that users would already have a demand forecast with an expected demand value and a forecast horizon, as well as demand quantiles where required by the selected model. This makes forecast availability a prerequisite for using the prototype. Where demand quantiles are required, the prototype uses them to approximate demand uncertainty. This can contribute to differences from published examples that use a full demand distribution. For examples of these differences, see [Demo use cases](Demo-use-cases).
+
+Document upload and extraction remain possible extensions. They could reduce manual data entry by letting users bring in information from existing forecasts or supplier documents. During development, we prioritized the end-to-end workflow, from describing the problem and entering model inputs to reviewing the inputs and receiving a calculated recommendation.
+
+## Conclusion
+
+The project produced a prototype that guides users from a natural-language description of an inventory problem to a calculated recommendation. It supports EOQ, newsvendor, and continuous-review (Q,r) models, which cover three distinct ordering situations. Within these model families, compatible components let users incorporate additional costs, revenues, or operational constraints.
+
+The chat assistant supports users throughout the workflow. Users describe their inventory problem in natural language, and the assistant helps clarify the problem, enter the required information, and understand the result. Once a suitable model has been identified, users can enter missing values and add compatible components in the model input form. In the review step, they can check and confirm the selected model, components, and input values. The application then calculates and displays the recommendation based on the confirmed inputs.
+
 ## References
 
 Anggaraini, M., Nazaruddin, Rizky, M. and Lubis, F. S. (2022). Proposed Improvements to The Chip Raw Material Control System Using the Continuous Review System and Periodic Review System Methods. In: *Proceedings of the 3rd South American International Industrial Engineering and Operations Management Conference*. IEOM Society.
