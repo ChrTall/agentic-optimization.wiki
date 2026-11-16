@@ -11,15 +11,15 @@ model components and explain results. They never generate formulas or
 solver code, and they never calculate the recommendation themselves
 (see the wiki page <em>Model scope and prototype evolution</em>).</p>
 <pre><code class="language-mermaid">flowchart TB
-    UI["&lt;b&gt;User interface&lt;/b&gt; (Streamlit)&lt;br/&gt;app.py, agentic_optimization/ui/&lt;br/&gt;chat assistant + forms"]
-    WF["&lt;b&gt;Workflow&lt;/b&gt; (LangGraph)&lt;br/&gt;graph.py, state.py&lt;br/&gt;event-routed state graph"]
-    AG["&lt;b&gt;LLM-assisted steps&lt;/b&gt;&lt;br/&gt;agentic_optimization/agents/&lt;br/&gt;profile, core candidates, facts, components, explanations"]
-    MD["&lt;b&gt;Deterministic model layer&lt;/b&gt;&lt;br/&gt;agentic_optimization/models/&lt;br/&gt;registries, validation, model building, execution"]
-    UI --&gt;|event + state| WF
+    UI["User interface - Streamlit: app.py, ui package, chat assistant and forms"]
+    WF["Workflow - LangGraph: graph.py, state.py, event-routed state graph"]
+    AG["LLM-assisted steps - agents package: profile, core candidates, facts, components, explanations"]
+    MD["Deterministic model layer - models package: registries, validation, model building, execution"]
+    UI --&gt;|"event and state"| WF
     WF --&gt; AG
     WF --&gt; MD
-    AG --&gt;|structured proposals with evidence| MD
-    MD --&gt;|validated specification / result| UI
+    AG --&gt;|"structured proposals with evidence"| MD
+    MD --&gt;|"validated specification and result"| UI
 </code></pre>
 <h2>Python package structure</h2>
 
@@ -67,15 +67,15 @@ solver code, and they never calculate the recommendation themselves
 
 ```mermaid
 flowchart TB
-    UI["<b>User interface</b> (Streamlit)<br/>app.py, agentic_optimization/ui/<br/>chat assistant + forms"]
-    WF["<b>Workflow</b> (LangGraph)<br/>graph.py, state.py<br/>event-routed state graph"]
-    AG["<b>LLM-assisted steps</b><br/>agentic_optimization/agents/<br/>profile, core candidates, facts, components, explanations"]
-    MD["<b>Deterministic model layer</b><br/>agentic_optimization/models/<br/>registries, validation, model building, execution"]
-    UI -->|event + state| WF
+    UI["User interface - Streamlit: app.py, ui package, chat assistant and forms"]
+    WF["Workflow - LangGraph: graph.py, state.py, event-routed state graph"]
+    AG["LLM-assisted steps - agents package: profile, core candidates, facts, components, explanations"]
+    MD["Deterministic model layer - models package: registries, validation, model building, execution"]
+    UI -->|"event and state"| WF
     WF --> AG
     WF --> MD
-    AG -->|structured proposals with evidence| MD
-    MD -->|validated specification / result| UI
+    AG -->|"structured proposals with evidence"| MD
+    MD -->|"validated specification and result"| UI
 ```
 
 ## Python package structure
